@@ -1,0 +1,2269 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="artifact-type" content="narrative">
+  <meta name="author" content="LIC. JUAN RAMÓN ESTRADA">
+  <meta name="description" content="Compilado para uso público, como insumo para estudiar las leyes educativas de Honduras previo al examen docente Hondureño.">
+  <meta name="design-style" content="briefing">
+  <title>Promesa legal, aula fracturada — Educación y Estatuto Docente en Honduras</title>
+
+  <link href="https://fonts.googleapis.com/css2?family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;0,8..60,700;1,8..60,400&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Geist+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.5.1/dist/chart.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/scrollama@3.2.0/build/scrollama.min.js"></script>
+
+  <style>
+    :root {
+      color-scheme: light;
+
+      /* Page and surfaces: warm stone-white paper */
+      --background: #faf9f5;
+      --surface-container-low: #ffffff;
+      --surface-container: #f1efe8;
+      --surface-container-high: #e6e2d6;
+
+      /* Ink */
+      --on-surface: #17181a;
+      --on-surface-variant: #56585c;
+
+      /* Rules */
+      --outline: #17181a;
+      --outline-variant: #dedad0;
+
+      /* Accents */
+      --primary: #17181a;
+      --on-primary: #faf9f5;
+      --primary-container: #f2b705;
+      --on-primary-container: #17181a;
+      --secondary: #1f4e5f;
+      --tertiary: #785008;
+      --error: #b42318;
+      --on-error: #ffffff;
+
+      /* Data series, in order of use */
+      --data-1: #1f4e5f;
+      --data-2: #d99000;
+      --data-3: #2b6e52;
+      --data-4: #b84a39;
+      --data-context: #c4bfb2;
+
+      /* Fonts */
+      --font-headline: 'Source Serif 4', serif;
+      --font-body: 'Plus Jakarta Sans', sans-serif;
+      --font-label: 'Geist Mono', monospace;
+
+      /* Shape */
+      --rounded: 0.25rem;
+      --rounded-lg: 0.375rem;
+      --rounded-full: 0.25rem;
+
+      /* Style effects */
+      --section-rule: 1.5px solid var(--outline);
+      --card-border: 1px solid var(--outline-variant);
+      --badge-radius: 2px;
+      --heading-tracking: -0.02em;
+      --label-tracking: 0.08em;
+
+      /* Shared tokens (Design Foundation) */
+      --positive: #2b6e52;
+      --warning: #d99000;
+      --focus: #1f4e5f;
+
+      /* Briefing component tokens */
+      --tag-bg: #f5e6c4;
+      --btn-border: #c8c4b8;
+      --secondary-tint: rgba(31, 78, 95, 0.08);
+      --gold-tint: rgba(242, 183, 5, 0.18);
+      --error-tint: rgba(180, 35, 24, 0.08);
+      --positive-tint: rgba(43, 110, 82, 0.09);
+
+      /* Type scale (Narrative) */
+      --display-size: clamp(2.35rem, 1.45rem + 3.4vw, 3.85rem);
+      --headline-size: clamp(1.65rem, 1.2rem + 1.6vw, 2.35rem);
+      --subhead-size: clamp(1.125rem, 1.04rem + 0.45vw, 1.375rem);
+      --body-size: clamp(1.03125rem, 0.99rem + 0.2vw, 1.125rem);
+      --label-size: clamp(0.75rem, 0.72rem + 0.12vw, 0.8125rem);
+
+      /* Spacing scale (4pt base) */
+      --space-xs: 0.25rem;
+      --space-sm: 0.5rem;
+      --space-md: 1rem;
+      --space-lg: 1.5rem;
+      --space-xl: 2.5rem;
+      --space-2xl: 4rem;
+      --space-3xl: 6rem;
+
+      /* Motion */
+      --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+      --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+      --dur-micro: 120ms;
+      --dur-short: 220ms;
+      --dur-long: 420ms;
+    }
+
+    /* Base reset */
+    *, *::before, *::after { box-sizing: border-box; }
+    html, body { overflow-x: clip; margin: 0; padding: 0; }
+    header { position: static !important; }
+
+    body {
+      background-color: var(--background);
+      color: var(--on-surface);
+      font-family: var(--font-body);
+      font-size: var(--body-size);
+      line-height: 1.6;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    .page-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: var(--space-2xl);
+      padding: var(--space-xl) var(--space-lg) var(--space-3xl);
+      max-width: 1180px;
+      margin: 0 auto;
+      overflow-x: clip;
+    }
+    .page-grid * { min-width: 0; }
+
+    /* Focus rings */
+    :focus-visible {
+      outline: 2.5px solid var(--focus);
+      outline-offset: 2px;
+    }
+
+    button, input, select {
+      font-family: inherit;
+    }
+
+    /* Briefing defining treatments */
+    .dossier-bar {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      border-bottom: var(--section-rule);
+      padding-bottom: var(--space-sm);
+      margin-bottom: var(--space-lg);
+    }
+
+    .dossier-bar-left {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+
+    .dossier-pill {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+      font-family: var(--font-body);
+      font-weight: 700;
+      font-size: 0.6875rem;
+      letter-spacing: var(--label-tracking);
+      text-transform: uppercase;
+      padding: 0.22rem 0.55rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .dossier-meta {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 500;
+      color: var(--on-surface-variant);
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+    }
+
+    .title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--display-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.08;
+      color: var(--on-surface);
+      margin: 0;
+      max-width: 22ch;
+    }
+
+    .standfirst {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.42;
+      color: var(--secondary);
+      margin: var(--space-md) 0 0;
+      max-width: 62ch;
+    }
+
+    .section-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: var(--headline-size);
+      letter-spacing: var(--heading-tracking);
+      line-height: 1.15;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-xs);
+    }
+
+    .section-deck {
+      font-family: var(--font-body);
+      font-weight: 600;
+      font-size: var(--subhead-size);
+      line-height: 1.4;
+      color: var(--secondary);
+      margin: 0 0 var(--space-lg);
+      max-width: 65ch;
+    }
+
+    .prose {
+      max-width: 65ch;
+      color: var(--on-surface);
+      margin: 0 0 var(--space-md);
+    }
+
+    .prose strong {
+      font-weight: 600;
+      color: var(--on-surface);
+    }
+
+    .prose-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .figure-card {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+    }
+
+    .figure-card .value {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: lining-nums tabular-nums;
+      font-size: clamp(2rem, 1.6rem + 1.5vw, 2.75rem);
+      line-height: 1.05;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0;
+    }
+
+    .figure-card .value.accent {
+      color: var(--secondary);
+    }
+
+    .figure-card .value.alert {
+      color: var(--error);
+    }
+
+    .index-num {
+      font-family: var(--font-label);
+      font-weight: 600;
+      font-size: var(--label-size);
+      color: var(--secondary);
+      background: var(--surface-container);
+      padding: 0.15rem 0.45rem;
+      border-radius: var(--badge-radius);
+      display: inline-block;
+    }
+
+    .aside-box {
+      background: var(--surface-container);
+      border-top: var(--section-rule);
+      padding: var(--space-md) var(--space-lg);
+      border-radius: 0 0 var(--rounded-lg) var(--rounded-lg);
+    }
+
+    .tag-chip {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-xs);
+      background: var(--tag-bg);
+      color: var(--tertiary);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      padding: 0.2rem 0.5rem;
+      border-radius: var(--rounded);
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    /* Hero KPI Strip */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .kpi-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+    }
+
+    .kpi-caption {
+      font-size: 0.875rem;
+      line-height: 1.45;
+      color: var(--on-surface-variant);
+      margin: var(--space-xs) 0 0;
+    }
+
+    /* Section 01: Interactive Legal Architecture */
+    .legal-explorer {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.35fr);
+      gap: var(--space-lg);
+      align-items: stretch;
+      margin-top: var(--space-lg);
+    }
+
+    .pyramid-stack {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+
+    .pyramid-btn {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-md);
+      width: 100%;
+      min-height: 64px;
+      text-align: left;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md) var(--space-lg);
+      cursor: pointer;
+      color: var(--on-surface);
+      transition: background-color var(--dur-micro) var(--ease-out), box-shadow var(--dur-micro) var(--ease-out), transform var(--dur-micro) var(--ease-out);
+    }
+
+    .pyramid-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .pyramid-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: 0 2px 0 var(--primary-container);
+    }
+
+    .pyramid-btn.is-active .pyramid-sub {
+      color: var(--primary-container);
+    }
+
+    .pyramid-btn.is-active .index-num {
+      background: var(--primary-container);
+      color: var(--on-primary-container);
+    }
+
+    .pyramid-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.25;
+      display: block;
+    }
+
+    .pyramid-sub {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--secondary);
+      display: block;
+      margin-top: 2px;
+      text-transform: uppercase;
+      letter-spacing: 0.04em;
+    }
+
+    .legal-detail {
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .legal-detail-list {
+      margin: 0;
+      padding: 0;
+      list-style: none;
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .legal-detail-list li {
+      padding: var(--space-sm) var(--space-md);
+      background: var(--surface-container);
+      border-left: 3px solid var(--secondary);
+      border-radius: 0 var(--rounded) var(--rounded) 0;
+      font-size: 0.95rem;
+      line-height: 1.5;
+    }
+
+    .legal-detail-list li strong {
+      color: var(--secondary);
+      font-family: var(--font-label);
+      font-size: 0.85em;
+      text-transform: uppercase;
+      letter-spacing: 0.03em;
+      display: block;
+      margin-bottom: 2px;
+    }
+
+    /* Section 02: Estatuto 136-97 Thematic Explorer */
+    .estatuto-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: end;
+      justify-content: space-between;
+      gap: var(--space-md);
+      margin-bottom: var(--space-lg);
+      padding-bottom: var(--space-md);
+      border-bottom: 1px solid var(--outline-variant);
+    }
+
+    .filter-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+    }
+
+    .filter-btn {
+      min-height: 44px;
+      padding: 0.5rem 0.9rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--btn-border);
+      background: var(--surface-container-low);
+      color: var(--on-surface);
+      font-weight: 600;
+      font-size: 0.875rem;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out), color var(--dur-micro) var(--ease-out);
+    }
+
+    .filter-btn:hover {
+      background: var(--surface-container);
+    }
+
+    .filter-btn.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .search-field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+      min-width: 240px;
+      flex: 0 1 300px;
+    }
+
+    .input-label {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--on-surface-variant);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .text-input, .select-input {
+      min-height: 44px;
+      width: 100%;
+      padding: 0.55rem 0.75rem;
+      background: var(--surface-container-low);
+      border: 1px solid var(--btn-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.9375rem;
+      transition: box-shadow var(--dur-micro) var(--ease-out);
+    }
+
+    .select-input {
+      padding-right: 2rem;
+    }
+
+    .estatuto-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(280px, 100%), 1fr));
+      gap: var(--space-md);
+    }
+
+    .statute-item {
+      background: var(--background);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-md);
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .statute-item.is-warning {
+      border-left: 3px solid var(--error);
+    }
+
+    .statute-item.is-right {
+      border-left: 3px solid var(--positive);
+    }
+
+    .statute-item.is-duty {
+      border-left: 3px solid var(--secondary);
+    }
+
+    .statute-item.is-private {
+      border-left: 3px solid var(--warning);
+    }
+
+    .statute-art {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      color: var(--secondary);
+      text-transform: uppercase;
+    }
+
+    .statute-title {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.0625rem;
+      line-height: 1.25;
+      margin: 0;
+    }
+
+    .statute-desc {
+      font-size: 0.925rem;
+      line-height: 1.5;
+      color: var(--on-surface-variant);
+      margin: 0;
+    }
+
+    /* Section 03: Interactive Salary & Benefits Simulator */
+    .calc-shell {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1.15fr);
+      gap: var(--space-lg);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .calc-inputs {
+      display: grid;
+      gap: var(--space-md);
+    }
+
+    .preset-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-sm);
+      margin-bottom: var(--space-sm);
+    }
+
+    .preset-btn {
+      min-height: 44px;
+      padding: 0.45rem 0.75rem;
+      background: var(--surface-container);
+      border: 1px solid var(--btn-border);
+      border-radius: var(--rounded);
+      color: var(--on-surface);
+      font-size: 0.8125rem;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background-color var(--dur-micro) var(--ease-out);
+    }
+
+    .preset-btn:hover {
+      background: var(--surface-container-high);
+    }
+
+    .field-group {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .dual-input-row {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 92px;
+      gap: var(--space-sm);
+      align-items: center;
+    }
+
+    input[type="range"] {
+      width: 100%;
+      accent-color: var(--secondary);
+      min-height: 44px;
+      cursor: pointer;
+    }
+
+    .calc-outputs {
+      display: grid;
+      gap: var(--space-md);
+      container-type: inline-size;
+    }
+
+    .calc-headline-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-md);
+    }
+
+    .calc-metric-box {
+      background: var(--surface-container);
+      padding: var(--space-md);
+      border-radius: var(--rounded);
+      border-top: 2px solid var(--secondary);
+    }
+
+    .calc-metric-box.is-gold {
+      background: var(--gold-tint);
+      border-top-color: var(--tertiary);
+    }
+
+    .calc-metric-val {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-variant-numeric: tabular-nums;
+      font-size: clamp(1.5rem, 1.2rem + 1vw, 2.05rem);
+      line-height: 1.1;
+      color: var(--on-surface);
+      margin: var(--space-xs) 0 2px;
+    }
+
+    .data-table {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 0.925rem;
+      background: var(--surface-container-low);
+    }
+
+    .data-table th {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: var(--section-rule);
+      color: var(--on-surface-variant);
+    }
+
+    .data-table td {
+      padding: var(--space-sm) var(--space-sm);
+      border-bottom: 1px solid var(--outline-variant);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .data-table td.num, .data-table th.num {
+      text-align: right;
+      font-family: var(--font-label);
+    }
+
+    .data-table tr.total-row td {
+      font-weight: 700;
+      border-top: var(--section-rule);
+      border-bottom: none;
+      background: var(--surface-container);
+    }
+
+    /* Section 04: Sticky Scrollytelling (PIN CORE) */
+    .scrolly {
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(0, 1.2fr);
+      gap: var(--space-xl);
+      align-items: start;
+      margin-top: var(--space-lg);
+    }
+
+    .scrolly-steps {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-lg);
+      padding-bottom: var(--space-xl);
+    }
+
+    .step {
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+      min-height: 240px;
+      opacity: 0.68;
+      transition: opacity var(--dur-short) var(--ease-out), box-shadow var(--dur-short) var(--ease-out), background-color var(--dur-short) var(--ease-out);
+    }
+
+    .step.is-active {
+      opacity: 1;
+      box-shadow: inset 4px 0 0 var(--primary-container);
+    }
+
+    .step h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.25rem;
+      line-height: 1.25;
+      margin: var(--space-xs) 0 var(--space-sm);
+    }
+
+    .step p {
+      margin: 0;
+      font-size: 0.975rem;
+      line-height: 1.55;
+      color: var(--on-surface-variant);
+    }
+
+    .scrolly-figure {
+      position: sticky;
+      top: 1.5rem;
+      margin: 0;
+      background: var(--surface-container-low);
+      border: var(--card-border);
+      border-radius: var(--rounded-lg);
+      padding: var(--space-lg);
+    }
+
+    .beat-nav {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+    }
+
+    .beat-pill {
+      min-height: 44px;
+      padding: 0.35rem 0.7rem;
+      border-radius: var(--rounded);
+      border: 1px solid var(--btn-border);
+      background: var(--surface-container);
+      color: var(--on-surface);
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .beat-pill.is-active {
+      background: var(--primary);
+      color: var(--on-primary);
+      border-color: var(--primary);
+    }
+
+    .funnel-stage {
+      min-height: 330px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: var(--space-md);
+    }
+
+    .funnel-bars {
+      display: grid;
+      gap: var(--space-sm);
+    }
+
+    .funnel-row {
+      display: grid;
+      gap: 4px;
+    }
+
+    .funnel-row-head {
+      display: flex;
+      justify-content: space-between;
+      gap: var(--space-sm);
+      font-size: 0.875rem;
+      font-weight: 600;
+    }
+
+    .funnel-row-val {
+      font-family: var(--font-label);
+      font-variant-numeric: tabular-nums;
+      color: var(--secondary);
+    }
+
+    .funnel-track {
+      height: 18px;
+      background: var(--surface-container);
+      border-radius: var(--badge-radius);
+      overflow: hidden;
+    }
+
+    .funnel-fill {
+      height: 100%;
+      border-radius: var(--badge-radius);
+      transition: width var(--dur-long) var(--ease-out);
+    }
+
+    .funnel-fill.c1 { background: var(--data-1); }
+    .funnel-fill.c2 { background: var(--data-2); }
+    .funnel-fill.c3 { background: var(--data-3); }
+    .funnel-fill.c4 { background: var(--data-4); }
+
+    /* Section 05: Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .chart-box {
+      position: relative;
+      min-height: 320px;
+      width: 100%;
+      margin-top: var(--space-md);
+    }
+
+    .chart-toggle-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-top: var(--space-sm);
+    }
+
+    .peoples-strip {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(220px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-md);
+    }
+
+    /* Section 06: Governance & 6 Priorities */
+    .gov-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: var(--space-lg);
+      margin-top: var(--space-lg);
+    }
+
+    .gov-diagram-wrap {
+      width: 100%;
+      overflow-x: auto;
+      margin-top: var(--space-sm);
+    }
+
+    .findings-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(min(300px, 100%), 1fr));
+      gap: var(--space-md);
+      margin-top: var(--space-xl);
+    }
+
+    .finding-card {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .finding-card h3 {
+      font-family: var(--font-headline);
+      font-weight: 600;
+      font-size: 1.125rem;
+      line-height: 1.25;
+      margin: var(--space-xs) 0 0;
+    }
+
+    .finding-card p {
+      margin: 0;
+      font-size: 0.9375rem;
+      color: var(--on-surface-variant);
+      line-height: 1.52;
+    }
+
+    /* Inline prose highlight tags matching data series */
+    .hl-slate {
+      background: var(--secondary-tint);
+      color: var(--secondary);
+      font-weight: 600;
+      padding: 0 0.25rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .hl-alert {
+      background: var(--error-tint);
+      color: var(--error);
+      font-weight: 600;
+      padding: 0 0.25rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .hl-gold {
+      background: var(--gold-tint);
+      color: var(--on-surface);
+      font-weight: 600;
+      padding: 0 0.25rem;
+      border-radius: var(--badge-radius);
+    }
+
+    .source-line {
+      font-family: var(--font-label);
+      font-size: var(--label-size);
+      color: var(--on-surface-variant);
+      margin: var(--space-sm) 0 0;
+    }
+
+    /* Container queries for interactive cards */
+    @container (max-width: 440px) {
+      .calc-headline-grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    /* Responsive breakpoints */
+    @media (max-width: 920px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+      .legal-explorer,
+      .calc-shell,
+      .scrolly,
+      .charts-grid,
+      .gov-grid,
+      .prose-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .scrolly-figure {
+        position: static;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .page-grid {
+        padding: var(--space-md);
+        gap: var(--space-xl);
+      }
+      .kpi-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .dual-input-row {
+        grid-template-columns: minmax(0, 1fr);
+      }
+      .calc-headline-grid {
+        grid-template-columns: minmax(0, 1fr);
+      }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration: 0.01ms !important;
+        transition-duration: 0.01ms !important;
+        scroll-behavior: auto !important;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="page-grid">
+    <!-- PORTADA / APERTURA -->
+    <header>
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="dossier-pill">Dossier · Política Educativa</span>
+          <span class="dossier-meta">República de Honduras · Marco 1948–2020</span>
+        </div>
+        <span class="dossier-meta">Lectura interactiva · Decreto 136-97 y Diagnóstico SUMMA</span>
+      </div>
+
+      <h1 class="title">Promesa legal, aula fracturada: el pacto educativo de Honduras frente a su realidad</h1>
+      <p class="standfirst">
+        Honduras sustenta su sistema educativo en garantías constitucionales y un Estatuto del Docente minucioso; sin embargo, al iniciar 2020 el 44 % de su niñez y juventud en edad escolar permanecía fuera de las aulas y la inversión pública había caído un 40 % respecto al PIB en una década.
+      </p>
+
+      <div class="kpi-grid" aria-label="Indicadores clave del sistema educativo hondureño">
+        <div class="figure-card">
+          <span class="kpi-label">Exclusión escolar (3–17 años)</span>
+          <div class="value alert">44 %</div>
+          <p class="kpi-caption">Población en edad escolar no matriculada al inicio del año lectivo 2020 (INE / UNICEF).</p>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">Marco laboral docente</span>
+          <div class="value accent">136-97</div>
+          <p class="kpi-caption">Decreto del Estatuto del Docente Hondureño (1997, reformado en 1999) vigente para el sector oficial y privado.</p>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">Inversión sobre el PIB</span>
+          <div class="value">4.4 %</div>
+          <p class="kpi-caption">Gasto educativo en 2020, tras descender desde el 7.7 % alcanzado entre 2009 y 2010.</p>
+        </div>
+        <div class="figure-card">
+          <span class="kpi-label">Matrícula inicial 2020</span>
+          <div class="value accent">1.9 M</div>
+          <p class="kpi-caption">Estudiantes distribuidos en 22,121 centros gubernamentales y 3,442 no gubernamentales.</p>
+        </div>
+      </div>
+    </header>
+
+    <!-- SECCIÓN 01: PIRÁMIDE NORMATIVA -->
+    <section aria-labelledby="sec1-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">01</span>
+          <span class="dossier-meta">Arquitectura jurídica · Del derecho internacional al Estatuto</span>
+        </div>
+        <span class="dossier-meta">Pirámide normativa interactiva</span>
+      </div>
+
+      <h2 id="sec1-heading" class="section-title">Cuatro capas de legalidad sostienen el derecho a la educación</h2>
+      <p class="section-deck">
+        La jerarquía normativa hondureña sitúa los tratados de derechos humanos y la Constitución en la cúspide, seguidos por la Ley Fundamental de Educación, el Código de la Niñez y el Estatuto del Docente.
+      </p>
+
+      <div class="prose-grid">
+        <div>
+          <p class="prose">
+            El derecho a la educación en Honduras no nace únicamente de sus leyes internas. Se apoya en la internacionalización de las libertades fundamentales iniciada con la <strong>Declaración Universal de los Derechos Humanos (1948, Art. 26)</strong> y la <strong>Declaración de los Derechos del Niño (1959, Principio 7)</strong>, reforzada por la Convención contra la Discriminación en la Enseñanza (1960) y los Pactos Internacionales de 1966.
+          </p>
+          <p class="prose">
+            A escala nacional, la <strong>Constitución de la República (1982)</strong> define la educación como una <span class="hl-slate">función esencial del Estado</span> de carácter laico y democrático (Art. 151), ordena erradicar el analfabetismo como tarea primordial (Art. 154), prohíbe ofrecer conocimientos de calidad inferior al nivel correspondiente (Art. 158) y consagra en su <strong>Artículo 165</strong> el mandato expreso de emitir el Estatuto del Docente Hondureño.
+          </p>
+        </div>
+        <aside class="aside-box">
+          <span class="tag-chip">Principio rector · Art. 1 y 162</span>
+          <p style="margin: var(--space-sm) 0 0; font-size: 0.95rem; line-height: 1.55;">
+            El Artículo 162 constitucional reconoce que la docencia tiene una formación social y humana con <strong>responsabilidades científicas y morales</strong> frente a los discípulos, la institución y la sociedad. En 2012, la Ley Fundamental de Educación reordenó el sistema bajo el Consejo Nacional de Educación, manteniendo vigente el Decreto 136-97.
+          </p>
+        </aside>
+      </div>
+
+      <div class="legal-explorer">
+        <div class="pyramid-stack" role="group" aria-label="Niveles de la arquitectura legal educativa">
+          <button type="button" class="pyramid-btn is-active" onclick="selectLegalLayer(0, this)" aria-pressed="true">
+            <div>
+              <span class="pyramid-title">1. Instrumentos Internacionales</span>
+              <span class="pyramid-sub">DUDH 1948 · Derechos del Niño 1959 · Pactos 1966</span>
+            </div>
+            <span class="index-num">Capa I</span>
+          </button>
+          <button type="button" class="pyramid-btn" onclick="selectLegalLayer(1, this)" aria-pressed="false">
+            <div>
+              <span class="pyramid-title">2. Constitución de la República (1982)</span>
+              <span class="pyramid-sub">Arts. 151, 154, 158, 162, 165 y 346</span>
+            </div>
+            <span class="index-num">Capa II</span>
+          </button>
+          <button type="button" class="pyramid-btn" onclick="selectLegalLayer(2, this)" aria-pressed="false">
+            <div>
+              <span class="pyramid-title">3. Código de la Niñez y Ley Fundamental</span>
+              <span class="pyramid-sub">Código Niñez Art. 35 · LFE (2012) · Decreto 35-2011</span>
+            </div>
+            <span class="index-num">Capa III</span>
+          </button>
+          <button type="button" class="pyramid-btn" onclick="selectLegalLayer(3, this)" aria-pressed="false">
+            <div>
+              <span class="pyramid-title">4. Estatuto del Docente (Decreto 136-97)</span>
+              <span class="pyramid-sub">101 artículos · Oficial, semioficial y privado</span>
+            </div>
+            <span class="index-num">Capa IV</span>
+          </button>
+        </div>
+
+        <div id="legal-detail-panel" class="figure-card legal-detail" aria-live="polite">
+          <!-- Populated by renderLegalLayer(0) -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 02: VISOR TEMÁTICO DEL ESTATUTO DEL DOCENTE -->
+    <section aria-labelledby="sec2-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">02</span>
+          <span class="dossier-meta">Decreto No. 136-97 · Obligaciones, derechos, disciplina y sector privado</span>
+        </div>
+        <span class="dossier-meta">Visor de articulado</span>
+      </div>
+
+      <h2 id="sec2-heading" class="section-title">El contrato laboral y ético del magisterio hondureño</h2>
+      <p class="section-deck">
+        Promulgado el 11 de septiembre de 1997 (y ejecutado el 29 de septiembre), el Estatuto sustituyó la antigua Ley de Escalafón para equilibrar la estabilidad y la dignidad salarial del docente con exigencias estrictas de desempeño y conducta.
+      </p>
+
+      <div class="figure-card">
+        <div class="estatuto-controls">
+          <div class="filter-row" role="group" aria-label="Filtrar disposiciones del Estatuto del Docente">
+            <button type="button" class="filter-btn is-active" onclick="setStatuteCategory('obligaciones', this)">Obligaciones (Art. 9–10)</button>
+            <button type="button" class="filter-btn" onclick="setStatuteCategory('prohibiciones', this)">Prohibiciones (Art. 11–12)</button>
+            <button type="button" class="filter-btn" onclick="setStatuteCategory('derechos', this)">Derechos y Licencias (Art. 13)</button>
+            <button type="button" class="filter-btn" onclick="setStatuteCategory('disciplina', this)">Disciplina y Movilidad (Art. 26–42)</button>
+            <button type="button" class="filter-btn" onclick="setStatuteCategory('privado', this)">Régimen Privado (Art. 72–84)</button>
+          </div>
+          <div class="search-field">
+            <label for="statute-search" class="input-label">Buscar en esta sección</label>
+            <input type="search" id="statute-search" class="text-input" placeholder="Ej. maternidad, beca, rural, 90 días…" oninput="filterStatuteSearch(this.value)">
+          </div>
+        </div>
+
+        <div id="estatuto-summary-bar" style="margin-bottom: var(--space-md); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-sm);">
+          <span id="estatuto-cat-desc" class="dossier-meta"></span>
+          <span id="estatuto-count" class="tag-chip"></span>
+        </div>
+
+        <div id="estatuto-cards" class="estatuto-grid" aria-live="polite">
+          <!-- Populated by renderStatuteCards() -->
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 03: SIMULADOR DEL RÉGIMEN ECONÓMICO -->
+    <section aria-labelledby="sec3-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">03</span>
+          <span class="dossier-meta">Título V y VIII · Fórmulas salariales, colaterales y vacaciones</span>
+        </div>
+        <span class="dossier-meta">Simulador normativo</span>
+      </div>
+
+      <h2 id="sec3-heading" class="section-title">Cómo se calcula el salario, la antigüedad y el descanso docente</h2>
+      <p class="section-deck">
+        El Estatuto fija una hora clase de 45 minutos y un tiempo completo de 156 horas mensuales. Sobre esa base se acumulan la calificación académica (+69 %), la escala automática por antigüedad (hasta +120 %) y el reconocimiento adicional por servicio rural.
+      </p>
+
+      <p class="prose">
+        Para evitar la erosión salarial, el <strong>Artículo 46</strong> vinculó la hora clase a un factor referencial mínimo de <span class="hl-gold">0.71132 del promedio del salario mínimo</span> vigente, mientras que las disposiciones transitorias reformadas en 1999 (<strong>Artículos 86-A y 86-B</strong>) establecieron para 2001 una hora clase de <strong>L. 22.99</strong> y un sueldo base de <strong>L. 3,586.44</strong> (con base referencial de colaterales de L. 3,945.24). A su vez, el <strong>Artículo 56</strong> duplica a razón de 6 meses adicionales por año el cómputo de antigüedad en zonas rurales y centros de educación especial, y el <strong>Artículo 82</strong> impone al sector privado un piso del 60 % del sueldo base estatal.
+      </p>
+
+      <div class="calc-shell">
+        <div class="figure-card calc-inputs">
+          <div>
+            <span class="input-label" style="display:block; margin-bottom: var(--space-xs);">Escenarios de referencia rápida</span>
+            <div class="preset-row">
+              <button type="button" class="preset-btn" onclick="applySalaryPreset('rural_primaria')">Primaria rural · 10 años</button>
+              <button type="button" class="preset-btn" onclick="applySalaryPreset('medio_exclusiva')">Nivel medio · 18 años · Ded. exclusiva</button>
+              <button type="button" class="preset-btn" onclick="applySalaryPreset('privado_inicial')">Centro privado · Piso legal 60 %</button>
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-sector" class="input-label">Sector educativo (Art. 1 y 82)</label>
+            <select id="calc-sector" class="select-input" onchange="updateSalaryCalc()">
+              <option value="oficial">Oficial / Gubernamental (100 % escala del Estatuto)</option>
+              <option value="privado">Privado (piso mínimo legal: 60 % del sueldo base estatal)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-nivel" class="input-label">Nivel y calificación académica (Art. 45 y 50)</label>
+            <select id="calc-nivel" class="select-input" onchange="updateSalaryCalc()">
+              <option value="primaria">Primaria / Prebásica (título de educación media docente)</option>
+              <option value="medio">Nivel Medio o Lic./Bach. en Pedagogía (+69 % calificación académica)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-jornada" class="input-label">Jornada laboral mensual (Art. 54)</label>
+            <select id="calc-jornada" class="select-input" onchange="updateSalaryCalc()">
+              <option value="parcial">Tiempo parcial (78 horas clase / mes)</option>
+              <option value="completo" selected>Tiempo completo (156 horas clase / mes)</option>
+              <option value="exclusiva">Dedicación exclusiva (hasta 150 % = 234 h/mes)</option>
+              <option value="plena">Jornada plena (2 tiempos completos = 312 h/mes)</option>
+              <option value="nocturna">Nocturna nivel medio (20 h clase + 10 h adicionales = 30 h)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-zona" class="input-label">Zona de servicio (Art. 56)</label>
+            <select id="calc-zona" class="select-input" onchange="updateSalaryCalc()">
+              <option value="urbana">Área urbana (cómputo regular: 1 año = 12 meses)</option>
+              <option value="rural">Área rural o educación especial (+6 meses adicionales por cada año)</option>
+            </select>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-years-num" class="input-label">Años de servicio efectivos (0 a 30 años · Art. 52)</label>
+            <div class="dual-input-row">
+              <input type="range" id="calc-years-slider" min="0" max="30" step="1" value="10" oninput="syncYearsFromSlider(this.value)">
+              <input type="number" id="calc-years-num" class="text-input" min="0" max="30" step="1" value="10" oninput="syncYearsFromNumber(this.value)">
+            </div>
+          </div>
+
+          <div class="field-group">
+            <label for="calc-base-mode" class="input-label">Base de cálculo hora clase (Art. 46 vs. Art. 86-A)</label>
+            <select id="calc-base-mode" class="select-input" onchange="toggleBaseMode(this.value)">
+              <option value="transitorio">Valor fijo Art. 86-A (2001): L. 22.99 / hora clase (L. 3,586.44 base)</option>
+              <option value="dinamico">Fórmula Art. 46: 0.71132 × promedio salario mínimo vigente</option>
+            </select>
+            <div id="minwage-input-wrap" style="display: none; margin-top: var(--space-xs);">
+              <label for="calc-minwage-num" class="input-label">Promedio de salario mínimo (Lps.) para factor 0.71132</label>
+              <div class="dual-input-row">
+                <input type="range" id="calc-minwage-slider" min="20" max="200" step="0.5" value="32.32" oninput="syncMinWageFromSlider(this.value)">
+                <input type="number" id="calc-minwage-num" class="text-input" min="20" max="500" step="0.1" value="32.32" oninput="syncMinWageFromNumber(this.value)">
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <div class="figure-card calc-outputs" aria-live="polite">
+          <div class="dossier-bar" style="margin-bottom: var(--space-xs);">
+            <span class="dossier-meta">Resultado estimado según el Decreto 136-97</span>
+            <span id="calc-mode-badge" class="tag-chip">Art. 86-A · Oficial</span>
+          </div>
+
+          <div class="calc-headline-grid">
+            <div class="calc-metric-box">
+              <span class="kpi-label">Ingreso mensual estimado</span>
+              <div id="out-total-monthly" class="calc-metric-val">L. 4,662.37</div>
+              <span id="out-hourly-rate" class="dossier-meta">Valor hora clase: L. 22.99</span>
+            </div>
+            <div class="calc-metric-box is-gold">
+              <span class="kpi-label">Vacaciones pagadas (Art. 55)</span>
+              <div id="out-vacation-days" class="calc-metric-val">15 días</div>
+              <span id="out-recognized-years" class="dossier-meta">Tiempo reconocido: 10.0 años</span>
+            </div>
+          </div>
+
+          <table class="data-table">
+            <thead>
+              <tr>
+                <th>Componente legal</th>
+                <th>Referencia</th>
+                <th class="num">Monto (Lps.)</th>
+              </tr>
+            </thead>
+            <tbody id="calc-breakdown-body">
+              <!-- Populated by updateSalaryCalc() -->
+            </tbody>
+          </table>
+
+          <div id="calc-legal-note" class="aside-box" style="margin-top: var(--space-xs);">
+            <!-- Populated by updateSalaryCalc() -->
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 04: SCROLLYTELLING DEL EMBUDO EDUCATIVO 2020 -->
+    <section aria-labelledby="sec4-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">04</span>
+          <span class="dossier-meta">Diagnóstico Nacional SUMMA / KIX · La brecha en la práctica</span>
+        </div>
+        <span class="dossier-meta">Secuencia narrativa interactiva</span>
+      </div>
+
+      <h2 id="sec4-heading" class="section-title">Del bono demográfico al doble choque de 2020: cómo se vacía el aula</h2>
+      <p class="section-deck">
+        Desplácese por las cuatro etapas de la realidad escolar hondureña para observar cómo la exclusión estructural previa a la pandemia se multiplicó con el cierre de centros educativos y las tormentas Eta e Iota.
+      </p>
+
+      <div class="scrolly">
+        <div class="scrolly-steps">
+          <article class="step is-active" data-step="0">
+            <span class="index-num">Etapa 01 · Demografía y red escolar</span>
+            <h3>Un país joven con 25,563 centros dispersos en terreno montañoso</h3>
+            <p>
+              Con 9.3 millones de habitantes (INE, octubre 2020), Honduras tiene una población marcadamente joven: el <strong>41.7 % es menor de 20 años</strong> y el 51 % menor de 25. Al inicio del ciclo escolar 2020 existían 22,121 centros gubernamentales (en 17,525 instalaciones físicas) y 3,442 privados. El <strong>73.3 %</strong> de los planteles está ubicado en zonas rurales, donde la administración estatal representa el 97 %.
+            </p>
+          </article>
+
+          <article class="step" data-step="1">
+            <span class="index-num">Etapa 02 · Exclusión previa al COVID-19</span>
+            <h3>El 44 % de la población entre 3 y 17 años ya estaba fuera del sistema</h3>
+            <p>
+              Aunque la matrícula inicial de 2020 alcanzó <strong>1.9 millones de estudiantes</strong>, el INE y UNICEF documentaron que un 44 % de la niñez y adolescencia de 3 a 17 años no asistía a la escuela. La cobertura neta se desploma al avanzar en edad: de <strong>92.4 %</strong> en I y II ciclo de básica (2019) cae a <strong>46.7 %</strong> en III ciclo y apenas <strong>28.1 %</strong> en educación media (36.6 % en prebásica). En zonas rurales, la brecha supera los 28 puntos porcentuales entre los 12 y 14 años.
+            </p>
+          </article>
+
+          <article class="step" data-step="2">
+            <span class="index-num">Etapa 03 · Cierre de escuelas y barrera digital</span>
+            <h3>El 12 de marzo cerró las aulas ante un país con 39.4 % de conectividad</h3>
+            <p>
+              La estrategia estatal «Te Queremos Estudiando en Casa» recurrió a Telebásica y al portal Educatrachos, pero topó con dos muros: solo el <strong>39.4 %</strong> de la población tenía acceso a internet (2019) y un estudio de la UNAH reveló que el <strong>89 % de los docentes nunca había impartido educación virtual</strong>. Mientras la Secretaría reportó 83–85 % de atención (~300,000 excluidos), el monitoreo de UPNFM halló solo 25.8 % siguiendo Telebásica y 33.9 % Educatrachos, y ASJ estimó en mayo que solo el <strong>55 % tuvo contacto docente</strong> (~800,000 niños desconectados).
+            </p>
+          </article>
+
+          <article class="step" data-step="3">
+            <span class="index-num">Etapa 04 · Eta e Iota y colapso físico</span>
+            <h3>700 escuelas dañadas y 650 convertidas en albergues tras noviembre</h3>
+            <p>
+              En noviembre de 2020, las tormentas tropicales Eta e Iota golpearon una infraestructura ya precaria (el BID estimaba desde 2015 una necesidad de <strong>USD 1,000 millones</strong> en 10 años). Siete centenares de centros sufrieron daños estructurales y 650 fungieron como albergues (10 % seguía ocupado al iniciar el ciclo siguiente). En mayo ya se había identificado la urgencia de reparar <strong>5,700 centros</strong> para bioseguridad, y la economía se contrajo entre 7.1 % (BM) y 8 % (CEPAL).
+            </p>
+          </article>
+        </div>
+
+        <figure class="scrolly-figure" aria-live="polite">
+          <div class="beat-nav" role="group" aria-label="Seleccionar etapa del diagnóstico 2020">
+            <button type="button" class="beat-pill is-active" onclick="setScrollyBeat(0)">01 · Demografía</button>
+            <button type="button" class="beat-pill" onclick="setScrollyBeat(1)">02 · Cobertura</button>
+            <button type="button" class="beat-pill" onclick="setScrollyBeat(2)">03 · Brecha 2020</button>
+            <button type="button" class="beat-pill" onclick="setScrollyBeat(3)">04 · Eta e Iota</button>
+          </div>
+          <div id="scrolly-graphic-stage" class="funnel-stage">
+            <!-- Populated by renderScrollyBeat(0) -->
+          </div>
+        </figure>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 05: CALIDAD DE APRENDIZAJES, FINANCIAMIENTO Y EQUIDAD -->
+    <section aria-labelledby="sec5-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">05</span>
+          <span class="dossier-meta">Evaluaciones nacionales, PISA-D y presupuesto · Evidencia empírica</span>
+        </div>
+        <span class="dossier-meta">Visualización de datos</span>
+      </div>
+
+      <h2 id="sec5-heading" class="section-title">Nueve de cada diez alumnos no alcanzan lo esperado en matemáticas, mientras el gasto educativo cae</h2>
+      <p class="section-deck">
+        Incluso entre quienes logran permanecer matriculados, el aprendizaje está estancado desde 2014 y el país retrocedió en su esfuerzo fiscal educativo durante la última década.
+      </p>
+
+      <div class="charts-grid">
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-xs);">
+            <span class="dossier-meta">Desempeño académico nacional (2019)</span>
+            <span class="tag-chip">Brecha de aprendizaje</span>
+          </div>
+          <h3 style="font-family: var(--font-headline); font-size: 1.2rem; margin: 0 0 4px;">Estudiantes que NO alcanzan expectativas de aprendizaje (%)</h3>
+          <p class="source-line">En PISA-D (2017), Honduras registró un rezago equivalente a 3 años de escolaridad frente a Costa Rica, Colombia y México.</p>
+          <div class="chart-box">
+            <canvas id="chart-learning" aria-label="Gráfico de porcentaje de estudiantes que no alcanzan expectativas en español y matemáticas en 6.º y 9.º grado"></canvas>
+          </div>
+          <p class="source-line">Fuente: Informes nacionales de desempeño académico 2019 citados en Estudio Nacional SUMMA / KIX.</p>
+        </div>
+
+        <div class="figure-card">
+          <div class="dossier-bar" style="margin-bottom: var(--space-xs);">
+            <span class="dossier-meta">Financiamiento y cobertura por ciclo</span>
+            <span id="chart-right-badge" class="tag-chip">Inversión (% PIB)</span>
+          </div>
+          <h3 id="chart-right-title" style="font-family: var(--font-headline); font-size: 1.2rem; margin: 0 0 4px;">Caída del gasto público en educación como porcentaje del PIB</h3>
+          <div class="chart-toggle-row" role="group" aria-label="Cambiar serie del gráfico financiero y de matrícula">
+            <button type="button" class="beat-pill is-active" onclick="switchRightChart('spending', this)">Gasto público (% PIB)</button>
+            <button type="button" class="beat-pill" onclick="switchRightChart('enrollment', this)">Tasa neta por nivel (2019)</button>
+          </div>
+          <div class="chart-box">
+            <canvas id="chart-right" aria-label="Gráfico interactivo de gasto público en educación y tasa neta de matrícula"></canvas>
+          </div>
+          <p id="chart-right-source" class="source-line">Fuente: Estudio Nacional SUMMA / KIX (datos 1995–2020). El descenso de 7.7 % a 4.6 % representa una caída del 40 %.</p>
+        </div>
+      </div>
+
+      <div class="aside-box" style="margin-top: var(--space-xl);">
+        <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-sm); align-items: center;">
+          <span class="tag-chip">Equidad, pobreza y diversidad cultural · 9 pueblos</span>
+          <span class="dossier-meta">Coeficiente de Gini: 52.1 · Pobreza rural: 60.1 % vs. urbana: 38.4 %</span>
+        </div>
+        <p class="prose" style="margin-top: var(--space-sm); max-width: 80ch;">
+          Las brechas educativas reflejan una desigualdad socioeconómica estructural: en 2018 el <strong>48.3 %</strong> de la población vivía en pobreza (60.1 % en áreas rurales) y los hogares más pobres destinaban el <strong>42.3 %</strong> de sus ingresos al pago de impuestos frente al 21.7 % de los más ricos (FOSDEH). En el plano cultural, un <strong>9.5 %</strong> de los hondureños se identifica como indígena o afrodescendiente en nueve pueblos —Lenca, Miskitu, Tolupán, Maya-Chortí, Nahua, Pech, Tawahka, Garífuna y Negro de habla inglesa—, representando el <strong>5.7 %</strong> de la matrícula escolar; seis de ellos conservan su lengua propia bajo alto riesgo de desaparición.
+        </p>
+      </div>
+    </section>
+
+    <!-- SECCIÓN 06: GOBERNANZA Y PALANCAS DE CAMBIO -->
+    <section aria-labelledby="sec6-heading">
+      <div class="dossier-bar">
+        <div class="dossier-bar-left">
+          <span class="index-num">06</span>
+          <span class="dossier-meta">Título VI del Estatuto y LFE 2012 · Institucionalidad y futuro</span>
+        </div>
+        <span class="dossier-meta">Gobernanza y hoja de ruta</span>
+      </div>
+
+      <h2 id="sec6-heading" class="section-title">Gobernanza compartida y seis palancas para transformar las aulas</h2>
+      <p class="section-deck">
+        La arquitectura institucional combina organismos bipartitos y tripartitos creados por el Estatuto de 1997 con el esquema desconcentrado de la Ley Fundamental de Educación de 2012.
+      </p>
+
+      <div class="gov-grid">
+        <div class="figure-card">
+          <span class="dossier-meta">Estatuto del Docente (Título VI · Arts. 58–71)</span>
+          <h3 style="font-family: var(--font-headline); font-size: 1.2rem; margin: var(--space-xs) 0;">Sistema de Administración de la Carrera Docente</h3>
+          <div class="gov-diagram-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 265" width="100%" role="img" aria-label="Esquema del Sistema de Administración de la Carrera Docente según el Título VI del Estatuto">
+              <rect x="8" y="8" width="504" height="52" rx="4" fill="var(--primary)"/>
+              <text x="260" y="30" text-anchor="middle" fill="var(--primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">ÓRGANO SUPERIOR DE PARTICIPACIÓN (ART. 62)</text>
+              <text x="260" y="48" text-anchor="middle" fill="var(--on-primary)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Junta Nacional de Dirección Docente · 16 miembros (8 SE + 6 Magisterio + 2 Privadas)</text>
+
+              <line x1="260" y1="60" x2="260" y2="82" stroke="var(--primary)" stroke-width="1.5"/>
+              <line x1="92" y1="82" x2="428" y2="82" stroke="var(--primary)" stroke-width="1.5"/>
+              <line x1="92" y1="82" x2="92" y2="96" stroke="var(--primary)" stroke-width="1.5"/>
+              <line x1="260" y1="82" x2="260" y2="96" stroke="var(--primary)" stroke-width="1.5"/>
+              <line x1="428" y1="82" x2="428" y2="96" stroke="var(--primary)" stroke-width="1.5"/>
+
+              <rect x="8" y="96" width="160" height="156" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="88" y="118" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">INSTITUCIONAL (ART. 60)</text>
+              <text x="88" y="138" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Subgerencia / RR. HH.</text>
+              <text x="88" y="158" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Nivel central y</text>
+              <text x="88" y="174" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">departamental ejecutan</text>
+              <text x="88" y="190" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">nombramientos, manual</text>
+              <text x="88" y="206" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">de puestos y calificación</text>
+              <text x="88" y="222" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">de títulos y créditos.</text>
+
+              <rect x="180" y="96" width="160" height="156" rx="4" fill="var(--surface-container-low)" stroke="var(--secondary)" stroke-width="1.5"/>
+              <text x="260" y="118" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">SELECCIÓN (ART. 64–67)</text>
+              <text x="260" y="138" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Juntas de Selección</text>
+              <text x="260" y="158" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">12 miembros paritarios</text>
+              <text x="260" y="174" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">(6 SE + 6 Magisterio)</text>
+              <text x="260" y="190" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">por 2 años. Organizan</text>
+              <text x="260" y="206" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">concursos anuales y</text>
+              <text x="260" y="222" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">designan plazas vacantes.</text>
+
+              <rect x="352" y="96" width="160" height="156" rx="4" fill="var(--surface-container-low)" stroke="var(--data-2)" stroke-width="1.5"/>
+              <text x="432" y="118" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">EVALUACIÓN (ART. 68–71)</text>
+              <text x="432" y="138" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Juntas de Evaluación</text>
+              <text x="432" y="158" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Nacional y departamental</text>
+              <text x="432" y="174" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">(6 + 6) y distritales con</text>
+              <text x="432" y="190" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">director del centro. Miden</text>
+              <text x="432" y="206" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">desempeño anual para</text>
+              <text x="432" y="222" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">ascensos y estímulos.</text>
+            </svg>
+          </div>
+        </div>
+
+        <div class="figure-card">
+          <span class="dossier-meta">Ley Fundamental de Educación (2012) y Decreto 35-2011</span>
+          <h3 style="font-family: var(--font-headline); font-size: 1.2rem; margin: var(--space-xs) 0;">Sistema Nacional de Educación y Descentralización</h3>
+          <div class="gov-diagram-wrap">
+            <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 520 265" width="100%" role="img" aria-label="Esquema del Sistema Nacional de Educación tras la Ley Fundamental de Educación de 2012">
+              <rect x="8" y="8" width="504" height="52" rx="4" fill="var(--secondary)"/>
+              <text x="260" y="30" text-anchor="middle" fill="var(--primary-container)" font-family="Geist Mono, monospace" font-size="11" font-weight="600">CONDUCCIÓN DE POLÍTICA PÚBLICA (LFE 2012)</text>
+              <text x="260" y="48" text-anchor="middle" fill="var(--on-error)" font-family="Plus Jakarta Sans, sans-serif" font-size="13" font-weight="600">Consejo Nacional de Educación · Presidido por la Presidencia de la República</text>
+
+              <line x1="260" y1="60" x2="260" y2="82" stroke="var(--secondary)" stroke-width="1.5"/>
+              <line x1="130" y1="82" x2="415" y2="82" stroke="var(--secondary)" stroke-width="1.5"/>
+              <line x1="130" y1="82" x2="130" y2="96" stroke="var(--secondary)" stroke-width="1.5"/>
+              <line x1="415" y1="82" x2="415" y2="96" stroke="var(--secondary)" stroke-width="1.5"/>
+
+              <rect x="8" y="96" width="248" height="156" rx="4" fill="var(--surface-container-low)" stroke="var(--primary)" stroke-width="1.5"/>
+              <text x="132" y="118" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">EDUCACIÓN FORMAL (PREBÁSICA A MEDIA)</text>
+              <text x="132" y="138" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">Secretaría de Educación</text>
+              <text x="132" y="158" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Opera mediante Direcciones</text>
+              <text x="132" y="174" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Departamentales, Municipales y</text>
+              <text x="132" y="190" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Distritales. 49 de 83 subprocesos</text>
+              <text x="132" y="206" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">previstos para descentralización.</text>
+              <text x="132" y="226" text-anchor="middle" fill="var(--positive)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">COMDE y Consejos Escolares (Dec. 35-2011)</text>
+
+              <rect x="272" y="96" width="240" height="72" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="392" y="118" text-anchor="middle" fill="var(--secondary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">NIVEL SUPERIOR (MANDATO CONST.)</text>
+              <text x="392" y="137" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">UNAH dirige el sistema</text>
+              <text x="392" y="154" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">20 instituciones (14 privadas)</text>
+
+              <rect x="272" y="180" width="240" height="72" rx="4" fill="var(--surface-container)" stroke="var(--outline-variant)"/>
+              <text x="392" y="202" text-anchor="middle" fill="var(--tertiary)" font-family="Geist Mono, monospace" font-size="10" font-weight="600">FORMACIÓN Y NO FORMAL</text>
+              <text x="392" y="221" text-anchor="middle" fill="var(--on-surface)" font-family="Plus Jakarta Sans, sans-serif" font-size="12" font-weight="700">INFOP y CONEANFO</text>
+              <text x="392" y="238" text-anchor="middle" fill="var(--on-surface-variant)" font-family="Plus Jakarta Sans, sans-serif" font-size="11">Formación profesional y alternativa</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+
+      <div class="findings-grid">
+        <article class="figure-card finding-card">
+          <span class="index-num">01 · Bono generacional docente</span>
+          <h3>Una planta magisterial joven lista para innovar</h3>
+          <p>El <strong>57 %</strong> de los docentes en servicio es menor de 40 años y el <strong>90 %</strong> es menor de 50 años. Esta ventana demográfica favorece la adopción de pedagogías activas y herramientas digitales si se acompaña de formación continua.</p>
+        </article>
+        <article class="figure-card finding-card">
+          <span class="index-num">02 · Virtualidad y primer ciclo</span>
+          <h3>De 11 % a 100 % en enseñanza no presencial</h3>
+          <p>La pandemia empujó a todo el profesorado a probar la educación a distancia. Persisten brechas críticas de conocimiento sobre el uso pedagógico de teléfonos celulares y sobre la niñez menor de 8 años en el primer ciclo.</p>
+        </article>
+        <article class="figure-card finding-card">
+          <span class="index-num">03 · Mérito frente a clientelismo</span>
+          <h3>Proteger la selección del Estatuto en la práctica</h3>
+          <p>Estudios citados en el informe nacional advierten que la influencia político-partidaria y el clientelismo han distorsionado el ingreso y la retención docente, anulando los concursos basados en méritos que ordena el Artículo 17.</p>
+        </article>
+        <article class="figure-card finding-card">
+          <span class="index-num">04 · Descentralización y PROHECO</span>
+          <h3>Soluciones locales para la brecha rural</h3>
+          <p>El programa PROHECO (1998) demostró que la gestión comunitaria logra expandir cobertura rural en prebásica y básica. Avanzar en los 49 subprocesos de descentralización es clave para llegar hasta el aula.</p>
+        </article>
+        <article class="figure-card finding-card">
+          <span class="index-num">05 · Respaldo fiscal al PESE</span>
+          <h3>Planes ambiciosos sin asignación presupuestaria</h3>
+          <p>El Plan Estratégico del Sector Educación (2018–2030) y la Política de Educación Inclusiva (2019) carecen aún de suficiencia financiera para revertir la caída de la inversión pública y cerrar el déficit edilicio de USD 1,000 millones.</p>
+        </article>
+        <article class="figure-card finding-card">
+          <span class="index-num">06 · Datos y recuperación</span>
+          <h3>Medir la pérdida real de aprendizajes</h3>
+          <p>El estudio identifica la ausencia de registros oportunos y evaluaciones pospandemia sobre el logro efectivo de aprendizajes, indispensables para diseñar la fase de transición mínima de 8 semanas en cada centro educativo.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- AUTORÍA Y PROPÓSITO DE USO -->
+    <section class="aside-box" aria-label="Autoría y propósito de uso" style="margin-top: var(--space-lg);">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-pill">Autoría y uso público</span>
+        <span class="dossier-meta">Material de apoyo educativo</span>
+      </div>
+      <h2 style="margin: 0 0 0.45rem; font-family: var(--font-headline);">LIC. JUAN RAMÓN ESTRADA</h2>
+      <p style="margin: 0 0 0.55rem; font-size: 0.92rem; line-height: 1.55; color: var(--on-surface-variant);">Compilado para uso público, como insumo para estudiar las leyes educativas de Honduras previo al examen docente Hondureño.</p>
+      <p style="margin: 0; font-size: 0.9rem;"><a href="https://www.facebook.com/share/1BAwkiMawE/" target="_blank" rel="noopener noreferrer">Facebook: LIC. JUAN RAMÓN ESTRADA</a></p>
+    </section>
+
+    <!-- NOTA DE FUENTES -->
+    <footer class="aside-box" aria-label="Fuentes y nota metodológica">
+      <div class="dossier-bar" style="margin-bottom: var(--space-sm);">
+        <span class="dossier-pill">Fuentes documentales</span>
+        <span class="dossier-meta">Transparencia y trazabilidad</span>
+      </div>
+      <p style="margin: 0; font-size: 0.9rem; line-height: 1.55; color: var(--on-surface-variant);">
+        Elaborado íntegramente a partir de los documentos de origen: <strong>Decreto No. 136-97, Estatuto del Docente Hondureño</strong> (Poder Legislativo de Honduras, septiembre de 1997, y reformas transitorias de 1999 compiladas por SITEAL / IIPE-UNESCO y la OEA); material de síntesis <strong>Derecho a la Educación</strong> (Declaración Universal de los Derechos Humanos de 1948, Declaración de los Derechos del Niño de 1959, Convenios de 1950 y 1960, Pactos de 1966, Constitución de la República de Honduras de 1982 y Código de la Niñez y Adolescencia); y el borrador del <strong>Estudio Nacional «Desafíos educacionales en Centroamérica y el Caribe: Honduras»</strong> (SUMMA / Iniciativa de Intercambio de Conocimientos e Innovación KIX de la Alianza Mundial para la Educación, con datos estadísticos de INE, Secretaría de Educación, Banco Mundial, CEPAL, BID, FOSDEH, UNAH, UPNFM y ASJ).
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    /* ================================================================
+       1. LEGAL PYRAMID DATA & INTERACTION (SECTION 01)
+       ================================================================ */
+    const LEGAL_LAYERS = [
+      {
+        tag: `Capa I · Derecho Internacional`,
+        title: `Tratados y declaraciones universales de derechos`,
+        summary: `Los instrumentos internacionales prevalecen junto con la Constitución sobre la legislación secundaria y fijan el estándar mínimo de gratuidad, obligatoriedad y no discriminación.`,
+        items: [
+          { ref: `DUDH (1948), Art. 26`, text: `Educación gratuita y obligatoria en el nivel elemental; acceso técnico-profesional y superior por méritos; pleno desarrollo humano y derecho de los padres a elegir.` },
+          { ref: `Declaración Derechos del Niño (1959), Principio 7`, text: `Educación gratuita y obligatoria que favorezca la cultura general y permita desarrollar aptitudes, juicio individual y responsabilidad moral y social.` },
+          { ref: `Convenios y Pactos (1950, 1960, 1966)`, text: `Convención contra la Discriminación en la Enseñanza (1960), Convenio de 1950 y Pactos Internacionales de Derechos Civiles y Políticos y de Derechos Económicos, Sociales y Culturales (1966).` }
+        ]
+      },
+      {
+        tag: `Capa II · Norma Suprema`,
+        title: `Constitución de la República de Honduras (1982)`,
+        summary: `Eleva la educación a función esencial del Estado, protege la diversidad étnica y ordena explícitamente la creación del Estatuto del Docente.`,
+        items: [
+          { ref: `Artículos 151 y 154`, text: `La educación nacional es función esencial del Estado, laica, democrática y sin discriminación, vinculada al desarrollo económico y social; erradicar el analfabetismo es tarea primordial.` },
+          { ref: `Artículos 158 y 162`, text: `Ningún centro puede ofrecer calidad inferior a la ley (Art. 158). La docencia implica responsabilidades científicas y morales frente a alumnos, institución y sociedad (Art. 162).` },
+          { ref: `Artículos 165 y 346`, text: `Mandato impostergable de emitir el Estatuto del Docente Hondureño (Art. 165) y protección de los derechos e intereses de las comunidades indígenas y garífunas (Art. 346; Convenio 169 OIT).` }
+        ]
+      },
+      {
+        tag: `Capa III · Niñez y Sistema Nacional`,
+        title: `Código de la Niñez y Ley Fundamental de Educación (2012)`,
+        summary: `Garantizan los derechos del educando en el aula y organizan la estructura formal, no formal e informal del sistema educativo.`,
+        items: [
+          { ref: `Código de la Niñez y Adolescencia, Art. 35`, text: `Asegura igualdad de oportunidades para acceder y permanecer, respeto recíproco y trato digno entre educador y educando, y derecho a impugnar evaluaciones.` },
+          { ref: `Ley Fundamental de Educación (2012)`, text: `Crea el Consejo Nacional de Educación, establece obligatoriedad de al menos un año de prebásica, gratuidad y obligatoriedad de básica y media, y delimita las competencias de SE, UNAH, INFOP y CONEANFO.` },
+          { ref: `Decreto 35-2011 y Política Pública`, text: `Impulsa la participación comunitaria mediante los Consejos Municipales (COMDE) y Escolares de Desarrollo, junto al PESE 2018–2030 y la Política de Educación Inclusiva (2019).` }
+        ]
+      },
+      {
+        tag: `Capa IV · Régimen Profesional`,
+        title: `Estatuto del Docente Hondureño (Decreto 136-97)`,
+        summary: `Regula el ingreso, estabilidad, evaluación, remuneración y disciplina del personal docente en centros oficiales, semioficiales y privados regidos por la Secretaría de Educación.`,
+        items: [
+          { ref: `Naturaleza y Fines (Arts. 1–4)`, text: `Dignificar el ejercicio del magisterio, garantizar al docente un nivel de vida acorde a su profesión y asegurar al pueblo hondureño una educación de alta calidad.` },
+          { ref: `Requisitos de Ingreso (Arts. 7–8)`, text: `Ser hondureño por nacimiento (o extranjero bajo reciprocidad), gozar de derechos civiles, acreditar requisitos del puesto, estar colegiado y solvente, e inscrito en el Escalafón.` },
+          { ref: `Exclusiones (Art. 6)`, text: `No aplica a funcionarios de nombramiento discrecional presidencial o ministerial, ni a personal técnico no especializado por contrato o administrativo no docente.` }
+        ]
+      }
+    ];
+
+    function selectLegalLayer(idx, btnEl) {
+      const buttons = document.querySelectorAll('.pyramid-btn');
+      buttons.forEach((b) => {
+        b.classList.remove('is-active');
+        b.setAttribute('aria-pressed', 'false');
+      });
+      if (btnEl) {
+        btnEl.classList.add('is-active');
+        btnEl.setAttribute('aria-pressed', 'true');
+      }
+      renderLegalLayer(idx);
+    }
+
+    function renderLegalLayer(idx) {
+      const panel = document.getElementById('legal-detail-panel');
+      const layer = LEGAL_LAYERS[idx];
+      if (!panel || !layer) return;
+
+      const listHtml = layer.items.map((item) => `
+        <li>
+          <strong>${item.ref}</strong>
+          ${item.text}
+        </li>
+      `).join('');
+
+      panel.innerHTML = `
+        <div>
+          <span class="tag-chip">${layer.tag}</span>
+          <h3 style="font-family: var(--font-headline); font-size: 1.45rem; margin: var(--space-sm) 0 var(--space-xs); line-height: 1.2;">${layer.title}</h3>
+          <p style="margin: 0 0 var(--space-md); color: var(--on-surface-variant); font-size: 0.96rem;">${layer.summary}</p>
+        </div>
+        <ul class="legal-detail-list">${listHtml}</ul>
+      `;
+    }
+
+    /* ================================================================
+       2. ESTATUTO DEL DOCENTE EXPLORER DATA & FILTER (SECTION 02)
+       ================================================================ */
+    const STATUTE_CATEGORIES = {
+      obligaciones: {
+        desc: `Deberes esenciales del personal docente y obligaciones patronales del Estado y propietarios privados.`,
+        items: [
+          { art: `Art. 9 · Incs. 1–4`, type: `is-duty`, title: `Legalidad, calidad y jerarquía`, desc: `Cumplir la Constitución y leyes educativas; prestar servicios con calidad y eficiencia; contribuir al prestigio del centro y acatar instrucciones técnicas de superiores.` },
+          { art: `Art. 9 · Incs. 5–7`, type: `is-duty`, title: `Tiempo lectivo y resguardo de bienes`, desc: `Observar respeto y rectitud con la comunidad educativa; cumplir la totalidad del tiempo efectivo del año lectivo y conservar documentos y bienes bajo su cargo.` },
+          { art: `Art. 9 · Incs. 8–10`, type: `is-duty`, title: `Ética, formación continua y dignidad estudiantil`, desc: `Mantener ética profesional y moral; actualizar su formación cultural y académica; respetar la libertad, dignidad e integridad física, psíquica y moral de los educandos.` },
+          { art: `Art. 9 · Incs. 11–14`, type: `is-duty`, title: `Alfabetización, valores y colegiación`, desc: `Participar en proyectos de alfabetización; fomentar valores cívicos y culturales; desempeñar la labor personalmente y mantenerse colegiado y solvente.` },
+          { art: `Art. 10 · Incs. 1–6`, type: `is-duty`, title: `Obligaciones del Estado y propietarios privados`, desc: `Garantizar higiene y seguridad; enterar deducciones salariales y aportes patronales con puntualidad; brindar trato respetuoso y llevar expediente de méritos e irregularidades.` }
+        ]
+      },
+      prohibiciones: {
+        desc: `Límites legales tanto para las autoridades educativas y propietarios como para el personal docente en servicio.`,
+        items: [
+          { art: `Art. 11 · Incs. 1–3`, type: `is-warning`, title: `Prohibido a autoridades: riesgo, fraude o cobros`, desc: `Exigir labores que pongan en riesgo la vida o salud de docentes y alumnos; inducir irregularidades en exámenes o registros; exigir compensaciones por privilegios.` },
+          { art: `Art. 11 · Incs. 4–7`, type: `is-warning`, title: `Prohibido a autoridades: sanciones o coacción`, desc: `Imponer penas no tipificadas; obligar a recaudar fondos sin aval de padres; deducir salarios sin autorización o ley; ejercer coacción política o religiosa.` },
+          { art: `Art. 11 · Inc. 8`, type: `is-warning`, title: `Prohibición de nombramientos sin requisitos`, desc: `Se prohíbe emplear en puestos docentes a personas que no reúnan los requisitos de Ley, salvo casos autorizados por períodos definidos por la Secretaría.` },
+          { art: `Art. 12 · Incs. 1–4`, type: `is-warning`, title: `Prohibido a docentes: alcohol, sustracción y proselitismo`, desc: `Fumar, ingerir alcohol o drogas en el centro o llegar bajo sus efectos; sustraer o desviar uso de equipo institucional; realizar propaganda de política sectaria.` },
+          { art: `Art. 12 · Incs. 5–8`, type: `is-warning`, title: `Prohibido a docentes: clases pagadas, lucro y acoso`, desc: `Abandonar o retrasar labores; cobrar por dar clases privadas a sus propios alumnos; lucrar comercialmente en el centro; cometer acoso sexual contra educandos u otras personas.` }
+        ]
+      },
+      derechos: {
+        desc: `Catálogo de 23 garantías laborales, licencias con sueldo, becas, estabilidad y protección frente al despido injustificado.`,
+        items: [
+          { art: `Art. 13 · Incs. 1–5`, type: `is-right`, title: `Estabilidad, libertad de cátedra y 13.º/14.º salario`, desc: `Estabilidad laboral con buen desempeño; libertad de cátedra para elevar la calidad; vacaciones remuneradas; sueldo regular más decimotercer y decimocuarto salario.` },
+          { art: `Art. 13 · Inc. 6 (a–d)`, type: `is-right`, title: `Maternidad (6+6 urbana / 4+8 rural) y becas de estudio`, desc: `Licencia con goce por enfermedad o aborto; maternidad diferenciada (6 sem pre/post urbana; 4 pre y 8 post rural); estudios si alcanza mínimo 80 % en evaluación anual; cargos gremiales nacionales.` },
+          { art: `Art. 13 · Incs. 7–9`, type: `is-right`, title: `Permisos hasta 30 días, licencias sin sueldo y lactancia`, desc: `Licencia sin goce hasta 2 años (prorrogable 2 más) o por elección popular; hasta 30 días/año de permiso especial pagado (duelo, matrimonio, calamidad, trámites); 1 hora diaria de lactancia hasta los 6 meses.` },
+          { art: `Art. 13 · Incs. 13, 16 y 20–22`, type: `is-right`, title: `Propiedad tras 6 meses, beca para hijos y reintegro`, desc: `Nombramiento en propiedad tras 6 meses interinos en vacante legal; beca de Educación Media para un hijo tras 10 años continuos o 15 discontinuos; incremento anual automático y reintegro con sueldos caídos por despido injustificado.` }
+        ]
+      },
+      disciplina: {
+        desc: `Reglas de concursos, movilidad laboral, evaluación anual obligatoria y escalas sancionatorias con debido proceso.`,
+        items: [
+          { art: `Arts. 17–20`, type: `is-duty`, title: `Concursos anuales y validez por 1 año`, desc: `Selección por créditos, prueba de conocimientos y aptitudes, prueba psicosométrica y méritos. Lista descendente de puntajes válida máximo por un año.` },
+          { art: `Arts. 26–29`, type: `is-duty`, title: `Ascensos, permutas y traslados`, desc: `Permutas de 1 a 4 años se vuelven definitivas (prohibidas 3 años antes o después de la edad de jubilación). No procede otro movimiento laboral antes de 1 año, salvo concurso o sanción.` },
+          { art: `Arts. 30–31`, type: `is-duty`, title: `Evaluación anual transparente`, desc: `Debe aplicarse al menos una vez al año mediante instrumentos objetivos; el docente tiene derecho a conocer manejo, propósitos y resultados. Usar la evaluación para dañar o favorecer conlleva sanción.` },
+          { art: `Arts. 35–38`, type: `is-warning`, title: `Faltas leves, graves y muy graves`, desc: `Leves: amonestación oral, escrita o con asiento. Graves: multa 5–10 % o suspensión 8–30 días. Muy graves: suspensión 31 días a 1 año, traslado a puesto inferior o destitución.` },
+          { art: `Arts. 39–41`, type: `is-right`, title: `Audiencia de descargo y prescripción a 90 días`, desc: `Faltas graves y muy graves exigen audiencia de descargo con legítima defensa; caben recursos de apelación y reposición. Faltas y sanciones prescriben en 90 días desde que la autoridad las conoce.` }
+        ]
+      },
+      privado: {
+        desc: `Normas específicas para centros educativos privados administrados bajo supervisión de la Secretaría de Educación.`,
+        items: [
+          { art: `Arts. 73–75`, type: `is-private`, title: `Prueba de 90 días y contrato indefinido al año`, desc: `Libre contratación respetando requisitos legales. Período de prueba máximo de 90 días; luego contrato inicial de hasta un año, tras el cual se presume desempeño satisfactorio y pasa a indefinido.` },
+          { art: `Arts. 77–79`, type: `is-private`, title: `Causales de terminación y protección de prestaciones`, desc: `Despido sin responsabilidad patronal por documentos falsos, violencia, daños dolosos o 3 días consecutivos de ausencia injustificada. Si el propietario viola los Arts. 11 o 13, el docente conserva indemnizaciones.` },
+          { art: `Arts. 80–81`, type: `is-private`, title: `Escalafón interno, cesantía y becas para hijos`, desc: `Obligación de reglamento y escalafón interno, preaviso y auxilio de cesantía conforme a ley laboral, licencia pagada por calamidad doméstica grave y becas o descuentos para un hijo.` },
+          { art: `Arts. 82–84`, type: `is-private`, title: `Piso salarial del 60 % del sueldo base estatal`, desc: `El sueldo base privado nunca podrá ser inferior al 60 % del que pague el Estado ni inferior al salario mínimo; debe pagarse en moneda de curso legal y nunca en vales o cupones.` }
+        ]
+      }
+    };
+
+    let currentStatuteCat = 'obligaciones';
+    let currentStatuteQuery = '';
+
+    function setStatuteCategory(cat, btnEl) {
+      currentStatuteCat = cat;
+      const btns = document.querySelectorAll('.filter-btn');
+      btns.forEach((b) => b.classList.remove('is-active'));
+      if (btnEl) btnEl.classList.add('is-active');
+      renderStatuteCards();
+    }
+
+    function filterStatuteSearch(val) {
+      currentStatuteQuery = (val || '').trim().toLowerCase();
+      renderStatuteCards();
+    }
+
+    function renderStatuteCards() {
+      const container = document.getElementById('estatuto-cards');
+      const descEl = document.getElementById('estatuto-cat-desc');
+      const countEl = document.getElementById('estatuto-count');
+      const data = STATUTE_CATEGORIES[currentStatuteCat];
+      if (!container || !data) return;
+
+      if (descEl) descEl.textContent = data.desc;
+
+      let filtered = data.items;
+      if (currentStatuteQuery.length > 0) {
+        // Search across ALL categories when user types a query so search feels genuinely useful
+        const allItems = Object.values(STATUTE_CATEGORIES).flatMap((c) => c.items);
+        filtered = allItems.filter((item) =>
+          item.title.toLowerCase().includes(currentStatuteQuery) ||
+          item.desc.toLowerCase().includes(currentStatuteQuery) ||
+          item.art.toLowerCase().includes(currentStatuteQuery)
+        );
+        if (descEl) descEl.textContent = `Resultados en todo el Estatuto para «${currentStatuteQuery}».`;
+      }
+
+      if (countEl) countEl.textContent = `${filtered.length} ${filtered.length === 1 ? 'disposición' : 'disposiciones'}`;
+
+      if (filtered.length === 0) {
+        container.innerHTML = `
+          <div class="aside-box" style="grid-column: 1 / -1;">
+            <strong>Sin coincidencias para «${currentStatuteQuery}».</strong>
+            <p style="margin: var(--space-xs) 0 0; font-size: 0.925rem;">Pruebe con términos como «maternidad», «rural», «beca», «90 días», «60 %» o borre la búsqueda para ver los capítulos.</p>
+          </div>
+        `;
+        return;
+      }
+
+      container.innerHTML = filtered.map((item) => `
+        <article class="statute-item ${item.type}">
+          <span class="statute-art">${item.art}</span>
+          <h3 class="statute-title">${item.title}</h3>
+          <p class="statute-desc">${item.desc}</p>
+        </article>
+      `).join('');
+    }
+
+    /* ================================================================
+       3. SALARY & BENEFITS SIMULATOR (SECTION 03)
+       ================================================================ */
+    function formatLps(num) {
+      return `L. ${Number(num).toLocaleString('es-HN', { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+    }
+
+    function syncYearsFromSlider(val) {
+      const numEl = document.getElementById('calc-years-num');
+      if (numEl) numEl.value = val;
+      updateSalaryCalc();
+    }
+
+    function syncYearsFromNumber(val) {
+      let n = parseFloat(val);
+      if (Number.isNaN(n)) n = 0;
+      n = Math.max(0, Math.min(30, n));
+      const sliderEl = document.getElementById('calc-years-slider');
+      if (sliderEl) sliderEl.value = n;
+      updateSalaryCalc();
+    }
+
+    function syncMinWageFromSlider(val) {
+      const numEl = document.getElementById('calc-minwage-num');
+      if (numEl) numEl.value = val;
+      updateSalaryCalc();
+    }
+
+    function syncMinWageFromNumber(val) {
+      let n = parseFloat(val);
+      if (Number.isNaN(n)) n = 32.32;
+      n = Math.max(20, Math.min(500, n));
+      const sliderEl = document.getElementById('calc-minwage-slider');
+      if (sliderEl) sliderEl.value = Math.min(200, n);
+      updateSalaryCalc();
+    }
+
+    function toggleBaseMode(mode) {
+      const wrap = document.getElementById('minwage-input-wrap');
+      if (wrap) {
+        wrap.style.display = mode === 'dinamico' ? 'block' : 'none';
+      }
+      updateSalaryCalc();
+    }
+
+    function applySalaryPreset(preset) {
+      const sectorEl = document.getElementById('calc-sector');
+      const nivelEl = document.getElementById('calc-nivel');
+      const jornadaEl = document.getElementById('calc-jornada');
+      const zonaEl = document.getElementById('calc-zona');
+      const yearsSlider = document.getElementById('calc-years-slider');
+      const yearsNum = document.getElementById('calc-years-num');
+      const modeEl = document.getElementById('calc-base-mode');
+
+      if (!sectorEl || !nivelEl || !jornadaEl || !zonaEl || !yearsSlider || !yearsNum || !modeEl) return;
+
+      modeEl.value = 'transitorio';
+      toggleBaseMode('transitorio');
+
+      if (preset === 'rural_primaria') {
+        sectorEl.value = 'oficial';
+        nivelEl.value = 'primaria';
+        jornadaEl.value = 'completo';
+        zonaEl.value = 'rural';
+        yearsSlider.value = 10;
+        yearsNum.value = 10;
+      } else if (preset === 'medio_exclusiva') {
+        sectorEl.value = 'oficial';
+        nivelEl.value = 'medio';
+        jornadaEl.value = 'exclusiva';
+        zonaEl.value = 'urbana';
+        yearsSlider.value = 18;
+        yearsNum.value = 18;
+      } else if (preset === 'privado_inicial') {
+        sectorEl.value = 'privado';
+        nivelEl.value = 'primaria';
+        jornadaEl.value = 'completo';
+        zonaEl.value = 'urbana';
+        yearsSlider.value = 2;
+        yearsNum.value = 2;
+      }
+      updateSalaryCalc();
+    }
+
+    function getSeniorityPct(recognizedYears) {
+      if (recognizedYears >= 30) return 1.20;
+      if (recognizedYears >= 27) return 1.05;
+      if (recognizedYears >= 24) return 0.90;
+      if (recognizedYears >= 21) return 0.75;
+      if (recognizedYears >= 18) return 0.60;
+      if (recognizedYears >= 15) return 0.45;
+      if (recognizedYears >= 10) return 0.30;
+      if (recognizedYears >= 5) return 0.15;
+      return 0;
+    }
+
+    function getVacationDays(recognizedYears) {
+      if (recognizedYears > 20) return 30;
+      if (recognizedYears > 15) return 20;
+      if (recognizedYears > 10) return 15;
+      if (recognizedYears >= 5) return 10;
+      return 0;
+    }
+
+    function updateSalaryCalc() {
+      const sector = (document.getElementById('calc-sector') || {}).value || 'oficial';
+      const nivel = (document.getElementById('calc-nivel') || {}).value || 'primaria';
+      const jornada = (document.getElementById('calc-jornada') || {}).value || 'completo';
+      const zona = (document.getElementById('calc-zona') || {}).value || 'urbana';
+      const effectiveYears = Math.max(0, Math.min(30, parseFloat((document.getElementById('calc-years-num') || {}).value) || 0));
+      const baseMode = (document.getElementById('calc-base-mode') || {}).value || 'transitorio';
+      const minWage = Math.max(20, parseFloat((document.getElementById('calc-minwage-num') || {}).value) || 32.32);
+
+      // Hourly rate: Art. 86-A fixed L. 22.99 or Art. 46 formula 0.71132 * avg min wage
+      const hourRate = baseMode === 'transitorio' ? 22.99 : Number((minWage * 0.71132).toFixed(2));
+      const hoursMap = {
+        parcial: 78,
+        completo: 156,
+        exclusiva: 234,
+        plena: 312,
+        nocturna: 30
+      };
+      const hours = hoursMap[jornada] || 156;
+
+      // Full-time base salary (156h) and actual shift base
+      const fullTimeBase = Number((156 * hourRate).toFixed(2));
+      const shiftBase = Number((hours * hourRate).toFixed(2));
+
+      // Recognized years (Art. 56 adds 6 months per year for rural / special education)
+      const recognizedYears = zona === 'rural' ? Number((effectiveYears * 1.5).toFixed(1)) : effectiveYears;
+      const seniorityPct = getSeniorityPct(recognizedYears);
+      const academicPct = nivel === 'medio' ? 0.69 : 0;
+      const vacationDays = getVacationDays(recognizedYears);
+
+      const badgeEl = document.getElementById('calc-mode-badge');
+      const totalEl = document.getElementById('out-total-monthly');
+      const rateEl = document.getElementById('out-hourly-rate');
+      const vacEl = document.getElementById('out-vacation-days');
+      const recEl = document.getElementById('out-recognized-years');
+      const tbodyEl = document.getElementById('calc-breakdown-body');
+      const noteEl = document.getElementById('calc-legal-note');
+
+      if (!badgeEl || !totalEl || !rateEl || !vacEl || !recEl || !tbodyEl || !noteEl) return;
+
+      if (sector === 'privado') {
+        const privateFloor = Number((shiftBase * 0.60).toFixed(2));
+        badgeEl.textContent = `Art. 82 · Sector Privado`;
+        totalEl.textContent = formatLps(privateFloor);
+        rateEl.textContent = `60 % del sueldo base estatal (${formatLps(shiftBase)})`;
+        vacEl.textContent = `${vacationDays} días`;
+        recEl.textContent = `Tiempo reconocido: ${recognizedYears.toFixed(1)} años`;
+
+        tbodyEl.innerHTML = `
+          <tr>
+            <td>Sueldo base estatal de referencia (${hours} h)</td>
+            <td>Art. 47 y 54</td>
+            <td class="num">${formatLps(shiftBase)}</td>
+          </tr>
+          <tr>
+            <td>Piso legal mínimo en centro privado (60 %)</td>
+            <td>Art. 82</td>
+            <td class="num">${formatLps(privateFloor)}</td>
+          </tr>
+          <tr>
+            <td>Grados académicos, antigüedad y méritos</td>
+            <td>Art. 83</td>
+            <td class="num">Según escalafón interno</td>
+          </tr>
+          <tr class="total-row">
+            <td>Mínimo legal garantizado (nunca menor al salario mínimo)</td>
+            <td>Art. 82–84</td>
+            <td class="num">${formatLps(privateFloor)}</td>
+          </tr>
+        `;
+
+        noteEl.innerHTML = `
+          <strong style="font-size: 0.9rem;">Nota del Régimen Privado (Título VII):</strong>
+          <p style="margin: var(--space-xs) 0 0; font-size: 0.88rem; color: var(--on-surface-variant);">
+            El Art. 82 obliga a los centros privados a pagar un sueldo base mínimo del 60 % del estatal (y nunca menor al salario mínimo), más los colaterales por grado, antigüedad y costo de vida definidos en su propio escalafón interno (Art. 83).
+          </p>
+        `;
+        return;
+      }
+
+      // Official sector breakdown
+      const academicBonus = Number((shiftBase * academicPct).toFixed(2));
+      const seniorityBonus = Number((shiftBase * seniorityPct).toFixed(2));
+      const totalMonthly = Number((shiftBase + academicBonus + seniorityBonus).toFixed(2));
+
+      badgeEl.textContent = `${baseMode === 'transitorio' ? 'Art. 86-A' : 'Art. 46'} · Oficial`;
+      totalEl.textContent = formatLps(totalMonthly);
+      rateEl.textContent = `Valor hora clase: ${formatLps(hourRate)} · ${hours} h/mes`;
+      vacEl.textContent = `${vacationDays} días`;
+      recEl.textContent = `Tiempo reconocido: ${recognizedYears.toFixed(1)} años${zona === 'rural' ? ' (incl. bono rural +50 %)' : ''}`;
+
+      tbodyEl.innerHTML = `
+        <tr>
+          <td>Sueldo base por jornada (${hours} h × ${formatLps(hourRate)})</td>
+          <td>Art. 47 y 54</td>
+          <td class="num">${formatLps(shiftBase)}</td>
+        </tr>
+        <tr>
+          <td>Calificación académica (${(academicPct * 100).toFixed(0)} %)</td>
+          <td>Art. 50</td>
+          <td class="num">${formatLps(academicBonus)}</td>
+        </tr>
+        <tr>
+          <td>Antigüedad por ${recognizedYears.toFixed(1)} años reconocidos (${(seniorityPct * 100).toFixed(0)} %)</td>
+          <td>Art. 52 y 56</td>
+          <td class="num">${formatLps(seniorityBonus)}</td>
+        </tr>
+        <tr class="total-row">
+          <td>Total mensual estimado (antes de colaterales de puesto/zona)</td>
+          <td>Título V</td>
+          <td class="num">${formatLps(totalMonthly)}</td>
+        </tr>
+      `;
+
+      noteEl.innerHTML = `
+        <strong style="font-size: 0.9rem;">Detalles legales aplicables:</strong>
+        <p style="margin: var(--space-xs) 0 0; font-size: 0.88rem; color: var(--on-surface-variant);">
+          El cálculo excluye colaterales variables por puesto directivo o zona de trabajo del Manual de Puestos y Salarios (Art. 51). En vacaciones (Art. 55), todo docente goza de 2 meses de receso y Semana Santa; los días adicionales remunerados escalan de 10 (5–10 años) hasta 30 días (&gt;20 años). ${baseMode === 'transitorio' ? `En 2001, el Art. 86-B fijó además una base referencial de colaterales de L. 3,945.24.` : `Con el Art. 46, el valor hora equivale a 0.71132 × ${formatLps(minWage)} = ${formatLps(hourRate)}.`}
+        </p>
+      `;
+    }
+
+    /* ================================================================
+       4. SCROLLYTELLING BEATS & ENGINE (SECTION 04)
+       ================================================================ */
+    const SCROLLY_BEATS = [
+      {
+        pill: `Etapa 01 · Base demográfica`,
+        title: `9.3 millones de habitantes y 25,563 centros educativos`,
+        subtitle: `El sistema atiende a un país joven (41.7 % menor de 20 años) con fuerte presencia rural.`,
+        bars: [
+          { label: `Población menor de 25 años`, valueText: `51.0 % (4.77 M)`, pct: 51, cls: `c1` },
+          { label: `Población menor de 20 años`, valueText: `41.7 % (3.88 M)`, pct: 41.7, cls: `c1` },
+          { label: `Centros educativos en el área rural`, valueText: `73.3 % (de 25,563)`, pct: 73.3, cls: `c3` },
+          { label: `Centros rurales bajo administración estatal`, valueText: `97.0 %`, pct: 97, cls: `c2` }
+        ],
+        footnote: `Fuente: INE (octubre 2020) y Secretaría de Educación — Memoria Anual 2020.`
+      },
+      {
+        pill: `Etapa 02 · Exclusión estructural`,
+        title: `La asistencia se desploma tras la primaria y deja fuera al 44 %`,
+        subtitle: `Tasas netas de matrícula (2019) frente al porcentaje de población de 3–17 años no matriculada.`,
+        bars: [
+          { label: `Básica I y II ciclo (primaria)`, valueText: `92.4 % (85 % en 2020)`, pct: 92.4, cls: `c3` },
+          { label: `Básica III ciclo (12–14 años)`, valueText: `46.7 %`, pct: 46.7, cls: `c1` },
+          { label: `Educación Prebásica`, valueText: `36.6 %`, pct: 36.6, cls: `c2` },
+          { label: `Educación Media (secundaria)`, valueText: `28.1 % (26 % en 2020)`, pct: 28.1, cls: `c2` },
+          { label: `Niñez y juventud de 3–17 años FUERA del sistema`, valueText: `44.0 %`, pct: 44, cls: `c4` }
+        ],
+        footnote: `En 12–14 años, la cobertura neta rural es más de 28 puntos porcentuales inferior a la urbana.`
+      },
+      {
+        pill: `Etapa 03 · Choque pandémico 2020`,
+        title: `Brecha de conectividad y alcance real tras el cierre del 12 de marzo`,
+        subtitle: `Comparación entre el reporte oficial de agosto y los monitoreos independientes de abril–mayo 2020.`,
+        bars: [
+          { label: `Atención reportada por la Secretaría (agosto)`, valueText: `84 % (~300 mil excluidos)`, pct: 84, cls: `c1` },
+          { label: `Contacto efectivo con docente (ASJ, mayo)`, valueText: `55.0 % (~800 mil excluidos)`, pct: 55, cls: `c4` },
+          { label: `Acceso a internet en la población (INE 2019)`, valueText: `39.4 %`, pct: 39.4, cls: `c2` },
+          { label: `Uso del Portal Educatrachos (UPNFM, abril)`, valueText: `33.9 %`, pct: 33.9, cls: `c1` },
+          { label: `Seguimiento por Telebásica (UPNFM, abril)`, valueText: `25.8 %`, pct: 25.8, cls: `c2` },
+          { label: `Docentes con experiencia virtual previa (UNAH)`, valueText: `11.0 % (89 % nunca había enseñado en línea)`, pct: 11, cls: `c4` }
+        ],
+        footnote: `Fuente: Secretaría de Educación, Observatorio Educativo UPNFM, ASJ y estudio UNAH.`
+      },
+      {
+        pill: `Etapa 04 · Infraestructura y huracanes`,
+        title: `Eta e Iota golpean una red escolar con déficit acumulado`,
+        subtitle: `Impacto físico sobre centros públicos en noviembre de 2020 y requerimientos de bioseguridad.`,
+        bars: [
+          { label: `Centros que requerían reparación para bioseguridad (mayo)`, valueText: `5,700 centros (25.8 % públicos)`, pct: 57, cls: `c4` },
+          { label: `Centros intervenidos por SEDECOAS (plan inicial)`, valueText: `750 centros`, pct: 13.2, cls: `c2` },
+          { label: `Centros con daño estructural tras Eta e Iota`, valueText: `700 centros`, pct: 28, cls: `c4` },
+          { label: `Centros públicos usados como albergues`, valueText: `650 centros (10 % siguió ocupado)`, pct: 26, cls: `c2` },
+          { label: `Contracción estimada del PIB en 2020 (CEPAL)`, valueText: `-8.0 % (tras +2.7 % en 2019)`, pct: 40, cls: `c4` }
+        ],
+        footnote: `El BID estimó en 2015 una inversión necesaria de USD 1,000 millones en 10 años para superar la precariedad escolar.`
+      }
+    ];
+
+    let activeScrollyBeat = 0;
+
+    function setScrollyBeat(idx) {
+      renderScrollyBeat(idx);
+    }
+
+    function renderScrollyBeat(idx) {
+      activeScrollyBeat = idx;
+      const stage = document.getElementById('scrolly-graphic-stage');
+      const beat = SCROLLY_BEATS[idx];
+      if (!stage || !beat) return;
+
+      document.querySelectorAll('.step').forEach((el, i) => {
+        el.classList.toggle('is-active', i === idx);
+      });
+      document.querySelectorAll('.beat-nav .beat-pill').forEach((el, i) => {
+        el.classList.toggle('is-active', i === idx);
+      });
+
+      const barsHtml = beat.bars.map((b) => `
+        <div class="funnel-row">
+          <div class="funnel-row-head">
+            <span>${b.label}</span>
+            <span class="funnel-row-val">${b.valueText}</span>
+          </div>
+          <div class="funnel-track" aria-hidden="true">
+            <div class="funnel-fill ${b.cls}" style="width: ${Math.max(4, Math.min(100, b.pct))}%;"></div>
+          </div>
+        </div>
+      `).join('');
+
+      stage.innerHTML = `
+        <div>
+          <span class="tag-chip">${beat.pill}</span>
+          <h3 style="font-family: var(--font-headline); font-size: 1.35rem; line-height: 1.2; margin: var(--space-sm) 0 4px;">${beat.title}</h3>
+          <p style="margin: 0; font-size: 0.925rem; color: var(--on-surface-variant);">${beat.subtitle}</p>
+        </div>
+        <div class="funnel-bars">${barsHtml}</div>
+        <p class="source-line" style="margin: 0;">${beat.footnote}</p>
+      `;
+    }
+
+    let scrollerInstance = null;
+    function initScrolly() {
+      renderScrollyBeat(0);
+
+      if (window.scrollama) {
+        scrollerInstance = window.scrollama();
+        scrollerInstance
+          .setup({ step: '.scrolly .step', offset: 0.55 })
+          .onStepEnter(({ index }) => renderScrollyBeat(index));
+        window.addEventListener('resize', () => {
+          if (scrollerInstance && typeof scrollerInstance.resize === 'function') {
+            scrollerInstance.resize();
+          }
+        });
+      } else if ('IntersectionObserver' in window) {
+        const io = new IntersectionObserver((entries) => {
+          entries.forEach((e) => {
+            if (e.isIntersecting) {
+              const idx = Number(e.target.dataset.step || 0);
+              renderScrollyBeat(idx);
+            }
+          });
+        }, { threshold: 0.55 });
+        document.querySelectorAll('.scrolly .step').forEach((el) => io.observe(el));
+      }
+    }
+
+    /* ================================================================
+       5. CHARTS IN SECTION 05 (CHART.JS USING CSS TOKENS)
+       ================================================================ */
+    let rightChartInstance = null;
+
+    function getCssToken(name) {
+      return getComputedStyle(document.documentElement).getPropertyValue(name).trim();
+    }
+
+    function initCharts() {
+      if (!window.Chart) return;
+
+      const cPrimary = getCssToken('--data-1') || '#1f4e5f';
+      const cGold = getCssToken('--data-2') || '#d99000';
+      const cPine = getCssToken('--data-3') || '#2b6e52';
+      const cRed = getCssToken('--data-4') || '#b84a39';
+      const cContext = getCssToken('--data-context') || '#c4bfb2';
+      const cInk = getCssToken('--on-surface') || '#17181a';
+      const cMuted = getCssToken('--on-surface-variant') || '#56585c';
+
+      Chart.defaults.font.family = `'Plus Jakarta Sans', sans-serif`;
+      Chart.defaults.color = cMuted;
+
+      // Left Chart: Learning Failure Rates (2019)
+      const learningCanvas = document.getElementById('chart-learning');
+      if (learningCanvas) {
+        new Chart(learningCanvas, {
+          type: 'bar',
+          data: {
+            labels: ['Español (6.º grado)', 'Español (9.º grado)', 'Matemáticas (6.º grado)', 'Matemáticas (9.º grado)'],
+            datasets: [
+              {
+                label: 'No alcanza expectativas (%)',
+                data: [64, 57, 90, 92],
+                backgroundColor: [cGold, cGold, cRed, cRed],
+                borderRadius: 3
+              },
+              {
+                label: 'Alcanza expectativas (%)',
+                data: [36, 43, 10, 8],
+                backgroundColor: cContext,
+                borderRadius: 3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { stacked: true, grid: { display: false }, ticks: { color: cInk, font: { weight: '600' } } },
+              y: {
+                stacked: true,
+                max: 100,
+                ticks: { callback: (v) => `${v}%` },
+                grid: { color: cContext }
+              }
+            },
+            plugins: {
+              legend: { position: 'bottom' },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.dataset.label}: ${ctx.parsed.y}%`
+                }
+              }
+            }
+          }
+        });
+      }
+
+      renderRightChart('spending');
+    }
+
+    function switchRightChart(mode, btnEl) {
+      document.querySelectorAll('.chart-toggle-row .beat-pill').forEach((b) => b.classList.remove('is-active'));
+      if (btnEl) btnEl.classList.add('is-active');
+      renderRightChart(mode);
+    }
+
+    function renderRightChart(mode) {
+      if (!window.Chart) return;
+      const canvas = document.getElementById('chart-right');
+      const titleEl = document.getElementById('chart-right-title');
+      const badgeEl = document.getElementById('chart-right-badge');
+      const sourceEl = document.getElementById('chart-right-source');
+      if (!canvas || !titleEl || !badgeEl || !sourceEl) return;
+
+      const cPrimary = getCssToken('--data-1') || '#1f4e5f';
+      const cGold = getCssToken('--data-2') || '#d99000';
+      const cPine = getCssToken('--data-3') || '#2b6e52';
+      const cRed = getCssToken('--data-4') || '#b84a39';
+      const cContext = getCssToken('--data-context') || '#c4bfb2';
+      const cInk = getCssToken('--on-surface') || '#17181a';
+
+      if (rightChartInstance) {
+        rightChartInstance.destroy();
+      }
+
+      if (mode === 'spending') {
+        badgeEl.textContent = `Inversión (% PIB)`;
+        titleEl.textContent = `Caída del gasto público en educación como porcentaje del PIB`;
+        sourceEl.textContent = `Fuente: Estudio Nacional SUMMA / KIX. El gasto cayó de 7.7 % (2009–2010) a 4.6 % / 4.4 % en 2020 (-40 %).`;
+
+        rightChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: ['Pico 2009–2010', 'Cierre 2020 (Resumen)', 'Cierre 2020 (Año escolar)'],
+            datasets: [
+              {
+                label: 'Gasto público en educación (% del PIB)',
+                data: [7.7, 4.6, 4.4],
+                backgroundColor: [cPine, cRed, cRed],
+                borderRadius: 4,
+                barPercentage: 0.55
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { grid: { display: false }, ticks: { color: cInk, font: { weight: '600' } } },
+              y: {
+                beginAtZero: true,
+                suggestedMax: 9,
+                ticks: { callback: (v) => `${v}%` },
+                grid: { color: cContext }
+              }
+            },
+            plugins: {
+              legend: { display: false },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => `${ctx.parsed.y}% del PIB`
+                }
+              }
+            }
+          }
+        });
+      } else {
+        badgeEl.textContent = `Cobertura neta (%)`;
+        titleEl.textContent = `Tasa neta de matrícula por nivel educativo (2019 vs. 2020)`;
+        sourceEl.textContent = `Fuente: INE / Secretaría de Educación en Estudio SUMMA. Primaria 2019 (92.4 %) y 2020 (85 %); Media 2019 (28.1 %) y 2020 (26 %).`;
+
+        rightChartInstance = new Chart(canvas, {
+          type: 'bar',
+          data: {
+            labels: ['Prebásica', 'Básica I–II ciclo', 'Básica III ciclo', 'Educación Media'],
+            datasets: [
+              {
+                label: 'Tasa neta 2019 (%)',
+                data: [36.6, 92.4, 46.7, 28.1],
+                backgroundColor: cPrimary,
+                borderRadius: 3
+              },
+              {
+                label: 'Dato reportado 2020 (%)',
+                data: [null, 85.0, null, 26.0],
+                backgroundColor: cGold,
+                borderRadius: 3
+              }
+            ]
+          },
+          options: {
+            responsive: true,
+            maintainAspectRatio: false,
+            scales: {
+              x: { grid: { display: false }, ticks: { color: cInk, font: { weight: '600' } } },
+              y: {
+                beginAtZero: true,
+                max: 100,
+                ticks: { callback: (v) => `${v}%` },
+                grid: { color: cContext }
+              }
+            },
+            plugins: {
+              legend: { position: 'bottom' },
+              tooltip: {
+                callbacks: {
+                  label: (ctx) => ctx.parsed.y !== null ? `${ctx.dataset.label}: ${ctx.parsed.y}%` : ''
+                }
+              }
+            }
+          }
+        });
+      }
+    }
+
+    /* ================================================================
+       INIT ON DOM READY
+       ================================================================ */
+    document.addEventListener('DOMContentLoaded', () => {
+      renderLegalLayer(0);
+      renderStatuteCards();
+      updateSalaryCalc();
+      initScrolly();
+      initCharts();
+    });
+  </script>
+</body>
+</html>
