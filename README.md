@@ -1,2 +1,2 @@
 # leyes-educativas-honduras2027
-Compilación de las leyes educativas Hondurass
+Compilación de las leyes educativas Honduras
